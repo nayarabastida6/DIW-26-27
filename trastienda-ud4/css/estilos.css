@@ -1,3 +1,8 @@
+/* RESET UNIVERSAL DEL MODELO DE CAJA */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 :root {
     /* Escala primaria */
     --color-primary-50: #e6e6ff;
@@ -58,11 +63,16 @@ body {
     font-size: var(--text-base);
     line-height: 1.5;
     color: var(--text-main);
+
+    /* Contenedor de la aplicación móvil */
+    max-width: 393px;
+    margin-inline: auto;
 }
 
 /* Altura mínima del contenido principal */
 main {
     min-height: 100dvh;
+    padding-inline: 1rem; /* Si lo ponemos en body, se aplicaría tambien al header y nav */
 }
 
 /* TIPOGRAFÍA */
@@ -142,6 +152,7 @@ button[aria-label] {
 nav {
     background-color: var(--bg-surface);
     border-top: 1px solid var(--border-subtle);
+    padding: 1rem;
 
     ul {
         list-style: none;
@@ -187,8 +198,9 @@ article.card {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: 12px;
-    padding: 1.25rem;
-    margin: 1rem 0;
+    width: 100%;
+    padding: 1rem;
+    margin-block-end: 1rem;
     color: var(--text-main);
 
     /* Flexbox para organizar el contenido */
@@ -238,6 +250,7 @@ article.card {
         font-weight: 700;
         font-size: var(--text-lg);
         margin-top: 1rem;
+        margin-bottom: 0;
     }
 
     /* Badge que utiliza el color definido en OKLCH */
@@ -252,13 +265,15 @@ article.card {
 
     /* Botón para añadir el libro a la cesta */
     button {
+        display: inline-block;
+        min-height: 40px;
         width: 100%;
+        margin-top: 0;
         background-color: var(--brand);
         color: white;
         border: none;
         border-radius: 6px;
         padding: 0.65rem 1rem;
-        margin-top: 0.5rem;
         cursor: pointer;
 
         &:hover {
