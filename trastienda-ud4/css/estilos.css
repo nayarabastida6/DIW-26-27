@@ -16,6 +16,18 @@
     --color-primary-800: #000066;
     --color-primary-900: #000033;
 
+    /* Escala secundaria */
+    --color-secondary-50: #ffffd5;
+    --color-secondary-100: #ffffaa;
+    --color-secondary-200: #ffff80;
+    --color-secondary-300: #ffff55;
+    --color-secondary-400: #ffff2b;
+    --color-secondary-500: #ffff00;
+    --color-secondary-600: #d4d500;
+    --color-secondary-700: #aaaa00;
+    --color-secondary-800: #7f8000;
+    --color-secondary-900: #555500;
+
     /* Escala neutra */
     --color-neutral-50: #fafafa;
     --color-neutral-100: #f4f4f5;
@@ -52,11 +64,19 @@
     --text-xl: 1.25rem;
     --text-2xl: 1.5rem;
     --text-3xl: 1.875rem;
+
+    /* Radios de esquina */
+    --radius-md: 8px;
+    --radius-lg: 12px;
+
+    /* Sombras de elevación */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 }
 
 
 /* ESTILOS GENERALES */
-
 body {
     background-color: var(--bg-page);
     font-family: var(--font-body);
@@ -67,6 +87,29 @@ body {
     /* Contenedor de la aplicación móvil */
     max-width: 393px;
     margin-inline: auto;
+    margin-block: 0;
+}
+
+/* IMAGENES, PICTURE Y SVG */
+:is(img, picture, svg) {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+img {
+    width: 80px;
+    aspect-ratio: 2/3;
+    object-fit: cover;
+    background-color: var(--color-neutral-100);
+    border-radius: var(--radius-md);
+    flex-shrink: 0;  
+}
+
+/* Estilos para los iconos de Lucide */
+.icon {
+    width: 1.25rem;
+    height: 1.25rem;
 }
 
 /* Altura mínima del contenido principal */
@@ -76,7 +119,6 @@ main {
 }
 
 /* TIPOGRAFÍA */
-
 :is(h1, h2, h3) {
     font-family: var(--font-display);
     line-height: 1.2;
@@ -84,7 +126,7 @@ main {
 }
 
 h1 {
-    font-size: var(--text-2xl);
+    font-size: var(--text-3xl);
 }
 
 h2 {
@@ -102,20 +144,46 @@ p {
 
 
 /* CABECERA */
-
 header {
     background-color: var(--bg-surface);
     padding: 1rem;
     border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    a {
+        text-decoration: none;
+        color: var(--brand);
+        font-size: var(--text-2xl);
+        font-weight: 700;
+    }
+
+    button[aria-label] {
+        background: transparent;
+        border: 0;
+        color: var(--text-main);
+        padding: 0.5rem;
+        border-radius: var(--radius-md);
+        cursor: pointer;
+
+        &:hover {
+            color: var(--brand);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--brand);
+            outline-offset: 2px;
+        }
+    }
+
+    &.header-carrito {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }
 
-header a {
-    text-decoration: none;
-    color: var(--brand);
-    font-size: var(--text-2xl);
-    font-weight: 700;
-}
-
+/* Enlaces */
 a {
     color: var(--brand);
 }
@@ -124,31 +192,15 @@ a {
 .contador-cesta {
     display: block;
     font-family: var(--font-display);
-    font-size: var(--text-lg);
+    font-size: var(--text-base);
     font-weight: 700;
 }
 
 
-/* SELECTORES */
-
-/* Oculta las etiquetas badge que no tienen contenido */
-.badge:empty {
-    display: none;
-}
-
-/* Resalta los artículos que tienen una etiqueta badge con contenido */
-article:has(.badge:not(:empty)) {
-    border: 2px solid var(--brand);
-}
-
-/* Estilo para botones con aria-label */
-button[aria-label] {
-    padding: 0.25rem;
-}
+/* SELECTORES: Todos los selectores han quedado integrados con anidamiento */
 
 
 /* ANIDAMIENTO DE LA NAVEGACIÓN */
-
 nav {
     background-color: var(--bg-surface);
     border-top: 1px solid var(--border-subtle);
@@ -193,11 +245,12 @@ nav {
 
 
 /* ANIDAMIENTO DE LAS TARJETAS */
-
 article.card {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-subtle);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
     width: 100%;
     padding: 1rem;
     margin-block-end: 1rem;
@@ -210,17 +263,13 @@ article.card {
     gap: 1rem;
 
     img {
-        width: 80px;
-        height: auto;
-        object-fit: cover;
-        border-radius: 6px;
-        flex-shrink: 0;
+        object-position: center top;
     }
 
+    /* Para que el contenido se ajuste al espacio disponible */
     >div {
         flex: 1;
     }
-
 
     /* Título del libro */
     .card-title {
@@ -253,14 +302,20 @@ article.card {
         margin-bottom: 0;
     }
 
-    /* Badge que utiliza el color definido en OKLCH */
+    /* Badge que utiliza un degradado con los colores secundarios */
     .badge {
-        background-color: var(--color-accent-oklch);
-        color: white;
+        display: inline-block;
+        background-image: linear-gradient(135deg, var(--color-secondary-500), var(--color-secondary-700));
+        color: var(--text-main);
         padding: 0.3rem 0.65rem;
-        border-radius: 20px;
+        border-radius: 9999px;
         font-size: var(--text-xs);
         font-weight: 700;
+
+        /* Oculta el badge si no tiene contenido */
+        &:empty {
+            display: none;
+        }
     }
 
     /* Botón para añadir el libro a la cesta */
@@ -272,13 +327,22 @@ article.card {
         background-color: var(--brand);
         color: white;
         border: none;
-        border-radius: 6px;
+        border-radius: var(--radius-md);
         padding: 0.65rem 1rem;
         cursor: pointer;
 
         &:hover {
             background-color: var(--brand-hover);
         }
+    }
+
+    &:hover {
+        box-shadow: var(--shadow-md);
+    }
+
+    /* Resalta los artículos que tienen una etiqueta badge con contenido */
+    &:has(.badge:not(:empty)) {
+        border: 2px solid var(--brand);
     }
 }
 
@@ -290,27 +354,114 @@ h2 + .card {
 }
 
 
+
+
 /* ESTILOS DEL CARRITO */
 
-#articulos-carrito article {
+/* Lista de artículos */
+#articulos-carrito {
     display: flex;
-    align-items: flex-start;
+    flex-direction: column;
     gap: 1rem;
+
+    article {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1rem;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+
+        > div {
+            flex: 1;
+        }
+
+        h3 {
+            margin: 0;
+        }
+
+        p:not(.precio) {
+            color: var(--text-muted);
+            font-size: var(--text-sm);
+            margin-block: 0.5rem;
+        }
+
+        .precio {
+            font-size: var(--text-lg);
+            font-weight: 700;
+            margin-bottom: 0;
+        }
+    }
 }
 
-#articulos-carrito article img {
-    width: 80px;
-    height: auto;
+/* Control de cantidad */
+.control-cantidad {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    button {
+        padding: 0.25rem 0.6rem;
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        background-color: var(--color-neutral-100);
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--color-neutral-200);
+        }
+    }
 }
 
-#articulos-carrito article h3 {
-    margin: 0;
-}
+/* Resumen del pedido */
+#resumen-carrito {
+    margin-block: 1.5rem;
+    padding: 1rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
 
-/* Formato del precio en los artículos de la cesta */
-#articulos-carrito p.precio {
-    color: var(--text-main);
-    font-weight: 700;
-    font-size: var(--text-lg);
-    margin-top: 1rem;
+    h2 {
+        margin-top: 0;
+    }
+
+    dl {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.75rem;
+    }
+
+    dt, dd {
+        margin: 0;
+    }
+
+    dd {
+        text-align: right;
+    }
+
+    dt:last-of-type,
+    dt:last-of-type + dd {
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--border-subtle);
+        font-weight: 700;
+        font-size: var(--text-lg);
+    }
+
+    button {
+        width: 100%;
+        padding: 0.75rem;
+        background-color: var(--brand);
+        color: white;
+        border: 0;
+        border-radius: var(--radius-md);
+        font-weight: 700;
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--brand-hover);
+        }
+    }
 }

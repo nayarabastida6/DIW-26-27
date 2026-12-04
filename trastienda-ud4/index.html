@@ -16,8 +16,19 @@
 <body>
     <header>
     <a href="index.html">La Trastienda</a>
-    <button type="button" aria-label="Buscar">🔍</button>
-    <button type="button" aria-label="Abrir menú">☰</button>
+
+    <div class="header-icons">
+      <button type="button" aria-label="Buscar">
+        <i data-lucide="search" class="icon"></i>
+      </button>
+
+      <button type="button" aria-label="Abrir menú">
+        <i data-lucide="menu" class="icon"></i>
+      </button>
+    </div>
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script>lucide.createIcons();</script>
   </header>
 
   <main>

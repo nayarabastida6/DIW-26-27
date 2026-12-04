@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="css/estilos.css" />
   </head>
   <body>
-    <header>
+    <header class="header-carrito">
       <a href="index.html">La Trastienda</a>
       <span class="contador-cesta">Mi cesta · 2 artículos</span>
     </header>
@@ -31,9 +31,11 @@
           <div>
             <h3>La paciente silenciosa</h3>
             <p>Alex Michaelides · Tapa dura</p>
-            <button type="button" aria-label="Quitar un ejemplar de La paciente silenciosa">−</button>
-            <span>1</span>
-            <button type="button" aria-label="Añadir un ejemplar de La paciente silenciosa">+</button>
+            <div class="control-cantidad">
+              <button type="button" aria-label="Quitar un ejemplar de La paciente silenciosa">-</button>
+              <span>1</span>
+              <button type="button" aria-label="Añadir un ejemplar de La paciente silenciosa">+</button>
+            </div>
             <p class="precio">19,90 €</p>
           </div>
         </article>
@@ -43,15 +45,17 @@
           <div>
             <h3>El silencio de la ciudad blanca</h3>
             <p>Eva García Sáenz de Urturi · Ebook</p>
-            <button type="button" aria-label="Quitar un ejemplar de El silencio de la ciudad blanca">−</button>
-            <span>1</span>
-            <button type="button" aria-label="Añadir un ejemplar de El silencio de la ciudad blanca">+</button>
+            <div class="control-cantidad">
+              <button type="button" aria-label="Quitar un ejemplar de El silencio de la ciudad blanca">-</button>
+              <span>1</span>
+              <button type="button" aria-label="Añadir un ejemplar de El silencio de la ciudad blanca">+</button>
+            </div>
             <p class="precio">9,99 €</p>
           </div>
         </article>
       </section>
 
-      <section>
+      <section id="resumen-carrito">
         <h2>Resumen</h2>
         <dl>
           <dt>Subtotal</dt> 
