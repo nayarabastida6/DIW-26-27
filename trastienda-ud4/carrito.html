@@ -4,12 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mi cesta</title>
+
+    <!-- Preconexión con los servidores de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Carga de Inter y Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="css/estilos.css" />
   </head>
   <body>
     <header>
       <a href="index.html">La Trastienda</a>
-      <h2>Mi cesta · 2 artículos</h2>
+      <span class="contador-cesta">Mi cesta · 2 artículos</span>
     </header>
 
     <main>
@@ -17,6 +25,7 @@
 
       <section id="articulos-carrito">
         <h2>Lista de artículos</h2>
+        
         <article>
           <img src="img/la-paciente-silenciosa.jpg" alt="Portada de La paciente silenciosa"/>
           <div>
@@ -25,7 +34,7 @@
             <button type="button" aria-label="Quitar un ejemplar de La paciente silenciosa">−</button>
             <span>1</span>
             <button type="button" aria-label="Añadir un ejemplar de La paciente silenciosa">+</button>
-            <p>19,90 €</p>
+            <p class="precio">19,90 €</p>
           </div>
         </article>
 
@@ -37,7 +46,7 @@
             <button type="button" aria-label="Quitar un ejemplar de El silencio de la ciudad blanca">−</button>
             <span>1</span>
             <button type="button" aria-label="Añadir un ejemplar de El silencio de la ciudad blanca">+</button>
-            <p>9,99 €</p>
+            <p class="precio">9,99 €</p>
           </div>
         </article>
       </section>

@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>La trastienda</title>
-    <!-- Preconexión DNS y TLS anticipada con los servidores de fuentes -->
+    
+    <!-- Preconexión con los servidores de Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <!-- Carga de la hoja de estilos con display=swap -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Carga de Inter y Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
@@ -24,31 +25,34 @@
 
     <section>
       <h2>Novedades</h2>
+
       <article class="card">
         <img src="img/la-paciente-silenciosa.jpg" alt="Portada de La paciente silenciosa"/>
         <div>
-          <h3><a href="detalle.html">La paciente silenciosa</a></h3>
-          <p>Alex Michaelides</p>
-          <p class="precio">19,90 €</p>
+          <h3 class="card-title"><a href="detalle.html">La paciente silenciosa</a></h3>
+          <p class="card-author">Alex Michaelides</p>
+          <p class="card-price">19,90 €</p>
           <span class="badge">Novedad</span>
         </div>
       </article>
-    <!-- más tarjetas -->
+      
+      <!-- más tarjetas -->
+      
       <article class="card">
         <img src="img/reina-roja.jpg" alt="Portada de Reina roja"/>
         <div>
-          <h3><a href="detalle.html">Reina roja</a></h3>
-          <p>Juan Gómez-Jurado</p>
-          <p class="precio">20,80 €</p>
+          <h3 class="card-title"><a href="detalle.html">Reina roja</a></h3>
+          <p class="card-author">Juan Gómez-Jurado</p>
+          <p class="card-price">20,80 €</p>
         </div>
       </article>
 
       <article class="card">
         <img src="img/la-chica-del-tren.jpg" alt="Portada de La chica del tren"/>
         <div>
-          <h3><a href="detalle.html">La chica del tren</a></h3>
-          <p>Paula Hawkins</p>
-          <p class="precio">18,50 €</p>
+          <h3 class="card-title"><a href="detalle.html">La chica del tren</a></h3>
+          <p class="card-author">Paula Hawkins</p>
+          <p class="card-price">18,50 €</p>
           <span class="badge"></span>
         </div>
       </article>
@@ -56,40 +60,45 @@
       <article class="card">
         <img src="img/el-mentiroso.jpg" alt="Portada de El mentiroso"/>
         <div>
-          <h3><a href="detalle.html">El mentiroso</a></h3>
-          <p>Mikel Santiago</p>
-          <p class="precio">19,00 €</p>
+          <h3 class="card-title"><a href="detalle.html">El mentiroso</a></h3>
+          <p class="card-author">Mikel Santiago</p>
+          <p class="card-price">19,00 €</p>
+          <span class="badge">Novedad</span>
         </div>
       </article>
     </section>
 
     <section>
       <h2>Recomendados</h2>
+
       <article class="card">
         <img src="img/el-silencio-de-la-ciudad-blanca.jpg" alt="Portada de El silencio de la ciudad blanca"/>
         <div>
-          <h3><a href="detalle.html">El silencio de la ciudad blanca</a></h3>
-          <p>Eva García Sáenz de Urturi</p>
-          <p class="precio">20,90 €</p>
+          <h3 class="card-title"><a href="detalle.html">El silencio de la ciudad blanca</a></h3>
+          <p class="card-author">Eva García Sáenz de Urturi</p>
+          <p class="card-price">20,90 €</p>
         </div>
         <button type="button">Añadir a la cesta</button>
       </article>
+
       <!-- más tarjetas -->
+
       <article class="card">
         <img src="img/cicatriz.jpg" alt="Portada de Cicatriz"/>
         <div>
-          <h3><a href="detalle.html">Cicatriz</a></h3>
-          <p>Juan Gómez-Jurado</p>
-          <p class="precio">19,90 €</p>
+          <h3 class="card-title"><a href="detalle.html">Cicatriz</a></h3>
+          <p class="card-author">Juan Gómez-Jurado</p>
+          <p class="card-price">19,90 €</p>
         </div>
         <button type="button">Añadir a la cesta</button>
       </article>
+
       <article class="card">
         <img src="img/el-cirujano.jpg" alt="Portada de El cirujano"/>
         <div>
-          <h3><a href="detalle.html">El cirujano</a></h3>
-          <p>Tess Gerritsen</p>
-          <p class="precio">17,95 €</p>
+          <h3 class="card-title"><a href="detalle.html">El cirujano</a></h3>
+          <p class="card-author">Tess Gerritsen</p>
+          <p class="card-price">17,95 €</p>
         </div>
         <button type="button">Añadir a la cesta</button>
       </article>
