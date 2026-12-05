@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reina roja | La Trastienda</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header class="header-detail">
+        <a href="index.html" aria-label="Volver al inicio">
+            <i data-lucide="arrow-left" aria-hidden="true" class="icon"></i>
+        </a>
+        <h1>Detalle del libro</h1>
+    </header>
+
+    <main class="book-detail">
+        <div class="book-cover-wrap">
+            <img class="card-cover" src="img/reina-roja.jpg" alt="Portada de Reina roja">
+            <span class="badge badge--featured">Destacado</span>
+        </div>
+
+        <h2>Reina roja</h2>
+        <p class="book-author">Juan Gómez-Jurado</p>
+        <p class="book-price">20,80 €</p>
+
+        <button class="btn-primary" commandfor="modal-cesta" command="show-modal">
+            Añadir a la cesta
+        </button>
+
+
+        <section class="book-synopsis">
+            <h2>Sinopsis</h2>
+            <p>
+                Antonia Scott es una mujer extraordinaria. Tiene un don que es
+                también una maldición: una inteligencia excepcional que la convierte
+                en la persona más eficaz para resolver crímenes complejos.
+            </p>
+            <p>
+                Cuando aparece un caso imposible, Antonia tendrá que enfrentarse
+                a un misterio que pondrá a prueba sus capacidades y su mundo.
+            </p>
+        </section>
+
+        <section>
+            <h2>Detalles del libro</h2>
+            <ul class="book-specs">
+                <li><strong>ISBN:</strong> 978-84-204-3557-0</li>
+                <li><strong>Páginas:</strong> 568</li>
+                <li><strong>Editorial:</strong> Ediciones B</li>
+                <li><strong>Encuadernación:</strong> Tapa dura</li>
+            </ul>
+        </section>
+    </main>
+
+    <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+        <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
+        <p>El libro se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>
+        <a href="carrito.html">Ir a la cesta</a>
+        
+        <form method="dialog">
+            <button type="submit">Seguir comprando</button>
+        </form>
+    </dialog>
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

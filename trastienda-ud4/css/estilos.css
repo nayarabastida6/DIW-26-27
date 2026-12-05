@@ -41,7 +41,7 @@
     --color-neutral-900: #18181b;
 
     /* Variables semánticas */
-    --bg-page: var(--color-primary-100);
+    --bg-page: var(--color-neutral-100);
     --bg-surface: #ffffff;
     --text-main: var(--color-neutral-900);
     --text-muted: var(--color-neutral-600);
@@ -118,7 +118,6 @@ img {
     height: 1.25rem;
 }
 
-/* BOTONES QUE CONTIENEN ICONOS */
 button:has(.icon) {
     background: transparent;
     border: 0;
@@ -137,7 +136,7 @@ button:has(.icon) {
     }
 }
 
-/* Altura mínima del contenido principal */
+/* Contenido principal */
 main {
     min-height: 100dvh;
     padding-inline: 1rem;
@@ -163,7 +162,6 @@ h3 {
     font-size: var(--text-lg);
 }
 
-/* ch limita la anchura para facilitar la lectura */
 p {
     max-width: 65ch;
 }
@@ -192,26 +190,22 @@ header {
         flex-direction: column;
         align-items: flex-start;
     }
+
+    &.header-detail {
+        h1 {
+            font-size: var(--text-2xl);
+            margin: 2px;
+            color: var(--brand);
+        }
+    }
 }
 
-/* Enlaces */
-a {
-    color: var(--brand);
-}
-
-/* Contador de artículos de la cesta */
-.contador-cesta {
-    display: block;
-    font-family: var(--font-display);
-    font-size: var(--text-base);
-    font-weight: 700;
-}
-
+/* ENLACES */
+a { color: var(--brand); }
 
 /* SELECTORES: Todos los selectores han quedado integrados con anidamiento */
 
-
-/* ANIDAMIENTO DE LA NAVEGACIÓN */
+/* NAVEGACIÓN (con anidamiento) */
 nav {
     background-color: var(--bg-surface);
     border-top: 1px solid var(--border-subtle);
@@ -264,7 +258,7 @@ nav {
 }
 
 
-/* ANIDAMIENTO DE LAS TARJETAS */
+/* TARJETAS (con anidamiento) */
 article.card {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-subtle);
@@ -284,14 +278,8 @@ article.card {
     align-items: flex-start;
     gap: 1rem;
 
-    img {
-        object-position: center top;
-    }
-
     /* Para que el contenido se ajuste al espacio disponible */
-    >div {
-        flex: 1;
-    }
+    >div { flex: 1; }
 
     /* Título del libro */
     .card-title {
@@ -324,48 +312,7 @@ article.card {
         margin-bottom: 0;
     }
 
-
-    /* Badge que utiliza un degradado con los colores secundarios */
-    .badge {
-        display: inline-block;
-        background-image: linear-gradient(135deg, var(--color-secondary-500), var(--color-secondary-700));
-        color: var(--text-main);
-        padding: 0.3rem 0.65rem;
-        border-radius: 9999px;
-        font-size: var(--text-xs);
-        font-weight: 700;
-        position: absolute;
-
-        /* Usamos 1.25rem en vez de 0.75rem para compensar el padding 
-           de la tarjeta sin meterlo demasiado en la portada */
-        inset-block-start: 1.25rem;
-        inset-inline-start: 1.25rem;
-        z-index: 1;
-
-        /* Oculta el badge si no tiene contenido */
-        &:empty {
-            display: none;
-        }
-    }
-
-    /* Botón para añadir el libro a la cesta */
-    button {
-        display: inline-block;
-        min-height: 40px;
-        width: 100%;
-        margin-top: 0;
-        background-color: var(--brand);
-        color: white;
-        border: none;
-        border-radius: var(--radius-md);
-        padding: 0.65rem 1rem;
-        cursor: pointer;
-
-        &:hover {
-            background-color: var(--brand-hover);
-        }
-    }
-
+    /* Sombra al pasar el ratón por encima */
     &:hover {
         box-shadow: var(--shadow-md);
     }
@@ -376,19 +323,63 @@ article.card {
     }
 }
 
+/* Diseño botones card y detalle */
+:is(.card button, .btn-primary) {
+    display: inline-block;
+    min-height: 40px;
+    width: 100%;
+    margin-top: 0;
+    background-color: var(--brand);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 0.65rem 1rem;
+    cursor: pointer;
 
-/* SELECTOR DE HERMANOS ADYACENTES */
-/* Destaca la primera tarjeta que sigue a un h2 */
+    &:hover {
+        background-color: var(--brand-hover);
+    }
+}
+
+/* Badge que utiliza un degradado con los colores secundarios */
+.badge {
+    display: inline-block;
+    background-image: linear-gradient(135deg, var(--color-secondary-500), var(--color-secondary-700));
+    color: var(--text-main);
+    padding: 0.3rem 0.65rem;
+    border-radius: 9999px;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    position: absolute;
+
+    /* Usamos 1.25rem en vez de 0.75rem para compensar el padding 
+       de la tarjeta sin meterlo demasiado en la portada */
+    inset-block-start: 1.25rem;
+    inset-inline-start: 1.25rem;
+    z-index: 1;
+
+    /* Oculta el badge si no tiene contenido */
+    &:empty {
+        display: none;
+    }
+}
+
+/* Ajuste de la portada */
+.card-cover {
+    object-position: center top;
+}
+
+
+
+/* SELECTOR DE HERMANOS ADYACENTES
+   Destaca la primera tarjeta que sigue a un h2 */
 h2 + .card {
     border: 2px solid var(--brand);
 }
 
 
 
-
-/* ESTILOS DEL CARRITO */
-
-/* Lista de artículos */
+/* CARRITO */
 #articulos-carrito {
     display: flex;
     flex-direction: column;
@@ -426,7 +417,13 @@ h2 + .card {
     }
 }
 
-/* Control de cantidad */
+.contador-cesta {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: 700;
+}
+
 .control-cantidad {
     display: flex;
     align-items: center;
@@ -445,7 +442,6 @@ h2 + .card {
     }
 }
 
-/* Resumen del pedido */
 #resumen-carrito {
     margin-block: 1.5rem;
     padding: 1rem;
@@ -498,8 +494,7 @@ h2 + .card {
 
 
 
-
-/* Drawer: Menú lateral */
+/* DRAWER: Menú lateral */
 .drawer {
     position: fixed;
     inset-block: 0;
@@ -531,8 +526,7 @@ h2 + .card {
 
 
 
-
-/* Modal: Dialogo */
+/* MODAL: Dialogo */
 .modal {
     max-width: min(90vw, 350px);
     padding: 1.5rem;
@@ -566,4 +560,94 @@ h2 + .card {
         color: white;
         cursor: pointer;
     }
+}
+
+
+
+/* DETALLES: Estilos ficha del libro */
+.book-detail {
+    padding-block-start: 1.5rem;
+
+    .card-cover {
+        width: 200px;
+    }
+
+    .book-author {
+        color: var(--text-muted);
+        font-size: var(--text-sm);
+        margin-block: 0.5rem;
+    }
+
+    .book-price {
+        color: var(--text-main);
+        font-size: var(--text-xl);
+        font-weight: 700;
+        margin-block: 1rem;
+    }
+
+    .book-cover-wrap {
+        position: relative;
+        isolation: isolate;
+        width: fit-content;
+        
+        .badge {
+            inset-block-start: 0.5rem;
+            inset-inline-start: 0.5rem;
+        }
+    }
+
+    .badge--featured {
+        &::before {
+            content: "★";
+            margin-inline-end: 0.4rem;
+        }
+    }
+
+    .book-synopsis {
+        text-align: justify;
+
+        /* La primera letra aparece en otro formato */
+        > p:first-of-type {
+            &::first-letter {
+                font-family: var(--font-display);
+                font-size: 3rem;
+                font-weight: 700;
+                color: var(--brand);
+                float: left;
+                line-height: 1;
+                margin-inline-end: 0.4rem;
+            }
+        }
+    }
+
+    /* Lista especificaciones, detalles en azul */
+    .book-specs {
+        li {
+            &::marker {color: var(--brand);
+            }
+        }
+    }
+}
+
+
+
+/* Línea decorativa bajo los títulos de sección */
+section {
+    > h2 {
+        &::after {
+            content: "";
+            display: block;
+            width: 40px;
+            height: 3px;
+            background-color: var(--brand);
+            margin-block-start: 0.5rem;
+            border-radius: 2px;
+        }
+    }
+}
+
+/* Resaltado de texto seleccionado */
+::selection {
+    background-color: var(--color-secondary-500);
+    color: var(--text-main);
 }
